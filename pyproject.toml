@@ -3,7 +3,7 @@ name = "meeting-slot"
 version = "0.1.2"
 description = "Multi-turn tool-using meeting scheduler: find the earliest UTC start across hidden calendars, timezones, and working hours."
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11,<3.14"
 license = { text = "MIT" }
 authors = [{ name = "devtechedge" }]
 tags = [
@@ -27,7 +27,7 @@ keywords = [
     "datetime",
 ]
 dependencies = [
-    "verifiers>=0.1.14,<0.2",
+    "verifiers>=0.3.1,<0.4",
     "datasets",
     "tzdata",
 ]
