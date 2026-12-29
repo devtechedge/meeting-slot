@@ -1,14 +1,33 @@
 # meeting-slot
 
-Multi-turn **tool-using meeting scheduler** for RLVR / evals on the [Prime Intellect Environments Hub](https://app.primeintellect.ai/dashboard/environments).
+[![Environments Hub](https://img.shields.io/badge/Environments%20Hub-devtechedge%2Fmeeting--slot-6C5CE7)](https://app.primeintellect.ai/dashboard/environments/devtechedge/meeting-slot)
+[![CI](https://github.com/devtechedge/meeting-slot/actions/workflows/ci.yml/badge.svg)](https://github.com/devtechedge/meeting-slot/actions/workflows/ci.yml)
+[![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)](pyproject.toml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 
-Hub: [devtechedge/meeting-slot](https://app.primeintellect.ai/dashboard/environments/devtechedge/meeting-slot) · Source: [github.com/devtechedge/meeting-slot](https://github.com/devtechedge/meeting-slot)
+Multi-turn **tool-using meeting scheduler** for RLVR / evals on the [Prime Intellect Environments Hub](https://app.primeintellect.ai/dashboard/environments).
 
 A sequel to [calendar-math](https://github.com/devtechedge/calendar-math): same calendar domain, but the model has to **query tools** instead of reading the calendar out of the prompt.
 
 The task is to find the **earliest valid UTC start** that works for every attendee. Busy intervals, working hours, and timezones are hidden. The final answer goes in `<answer>` tags as a UTC ISO-8601 timestamp, e.g. `2024-03-11T15:00:00Z`. If no slot exists, `NONE`.
 
 The grader is a UTC sweep-line over `zoneinfo` - no LLM-as-judge, no fuzzy string match on the main reward.
+
+## Live on the Hub
+
+**https://app.primeintellect.ai/dashboard/environments/devtechedge/meeting-slot**
+
+> **Status:** Published on the Prime Intellect Environments Hub at `0.1.2`. The page lists the package files, README and install command; run the environment with `verifiers` or `vf-eval` using the steps below.
+
+## Screenshots
+
+| Hub overview | Reward and eval tables |
+| --- | --- |
+| ![Hub overview](docs/screenshots/01-hub-overview.png) | ![Reward and eval tables](docs/screenshots/02-hub-readme.png) |
+
+| Mobile Hub view |
+| --- |
+| ![Mobile Hub view](docs/screenshots/03-hub-mobile.png) |
 
 | Tool | Returns |
 | --- | --- |
@@ -85,7 +104,7 @@ import verifiers as vf
 env = vf.load_environment("meeting-slot")
 ```
 
-Requires `verifiers>=0.1.14,<0.2`.
+Requires `verifiers>=0.3.1,<0.4`.
 
 ## `load_environment` arguments
 
