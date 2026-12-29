@@ -27,7 +27,7 @@ keywords = [
     "datetime",
 ]
 dependencies = [
-    "verifiers>=0.3.1,<0.4",
+    "verifiers>=0.3.1,<0.6",
     "datasets",
     "tzdata",
 ]
